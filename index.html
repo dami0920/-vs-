@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>누전 원인 탐구 실험실: 증류수 vs 수돗물</title>
+<meta name="claude:search" content="증류수와 수돗물의 전기 전도성을 비교하는 10단계 가상 실험 게임입니다. 준비물 확인, 비커 라벨 붙이기, 200 mL 따르기, 악어클립 배선, 전극 간격 2 cm와 침수 깊이 3 cm 맞추기, 9 V 전원 켜기, 전류 기록을 차례로 수행합니다. 이온 이동 확대 창과 별점 결과 화면이 있는 과학 실험 시뮬레이션입니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef3f6;--card:#fff;--ink:#14232e;--mut:#5b6c78;--line:#cfdae2;--acc:#0f7b8a;--water:#bfe4f2;--glass:#8fa6b4;--ok:#1f9d55;--bad:#d6393f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a21;--card:#17252f;--ink:#e6f0f5;--mut:#92a6b3;--line:#2b3e4b;--acc:#3cc3d4;--water:#1f5a73;--glass:#6d8697;--ok:#4ade80;--bad:#ff6b70;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a21;--card:#17252f;--ink:#e6f0f5;--mut:#92a6b3;--line:#2b3e4b;--acc:#3cc3d4;--water:#1f5a73;--glass:#6d8697;--ok:#4ade80;--bad:#ff6b70;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Pretendard","Noto Sans KR","Malgun Gothic",sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 20px 0;flex-wrap:wrap}
+h1{font-size:19px;margin:0}
+.hud{font-size:13px;color:var(--mut)}
+.bar{height:8px;background:var(--line);margin:8px 20px 0;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
+main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;padding:12px 20px 24px;max-width:1200px;margin:auto}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+.card h2{font-size:15px;margin:0 0 6px}
+svg,canvas{width:100%;height:auto;display:block}
+button{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.45;cursor:default}
+button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+button.go{background:var(--acc);color:#fff;border-color:var(--acc);width:100%;margin-top:8px}
+button:focus-visible,input:focus-visible,.hit:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}
+.row{display:grid;grid-template-columns:80px 1fr 56px;gap:8px;align-items:center;margin:6px 0}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.msg{min-height:22px;font-size:14px;margin:6px 0}.msg.ok{color:var(--ok)}.msg.err{color:var(--bad)}
+.big{font:700 28px monospace;text-align:center}
+.mut{color:var(--mut);font-size:12px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px;border-bottom:1px solid var(--line);text-align:center}
+.term{cursor:pointer}.hit{cursor:pointer}
+.ring{fill:none;stroke:#f5b800;stroke-width:3;animation:pl 1s infinite}
+@keyframes pl{50%{opacity:.2}}
+.pop{animation:pp .4s;transform-box:fill-box;transform-origin:center}@keyframes pp{from{transform:scale(0);opacity:0}}
+@media(prefers-reduced-motion:reduce){.ring,.pop{animation:none}.bar i{transition:none}}
+#cl{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:16px;z-index:9;overflow:auto}
+#cl[hidden]{display:none}
+#cl .box{background:var(--card);border:2px solid var(--acc);border-radius:16px;max-width:680px;width:100%;padding:22px;text-align:center}
+#cl h2{font-size:28px;margin:4px 0 12px}
+.stars{font-size:30px;color:#f5b800}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-bottom:12px}
+.vs>div:not(.x){border:1px solid var(--line);border-radius:12px;padding:10px}
+.vs .hot{border-color:var(--acc);background:var(--bg)}
+.vs .n{font:700 26px monospace;color:var(--acc)}
+.vs .x{font-size:14px;color:var(--mut)}.vs .x b{display:block;font-size:24px;color:var(--ink)}
+.big2{font-size:22px;font-weight:700;line-height:1.5;margin:10px 0}
+mark{background:#f5b80055;color:inherit;padding:0 4px;border-radius:4px}
+#cl ul{text-align:left;padding-left:20px;margin:8px 0 14px}#cl li{margin:6px 0}
+@media(max-width:560px){.vs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>🔬 누전 원인 탐구 실험실</h1><div class="hud" id="hud"></div></header>
+<div class="bar"><i id="pb"></i></div>
+<main>
+<div><div class="card"><svg id="sc" viewBox="0 0 720 390" role="img" aria-label="실험 장치"></svg></div></div>
+<div>
+<div class="card" id="pn"></div>
+<div class="card"><h2>미시적 확대 창</h2><canvas id="mi" width="440" height="260" aria-label="이온 이동 확대도"></canvas><div class="mut" id="mt"></div></div>
+</div>
+</main>
+<div id="cl" hidden></div>
+<script>
+const $=i=>document.getElementById(i),BC=[260,480],WY=350-200*108/250;
+const SP={dw:{n:'증류수',s:0.0002,us:2,ions:0},tap:{n:'수돗물',s:0.025,us:250,ions:7}};
+const ITEMS=[['🥛','250 mL 비커 ×2'],['🏷️','라벨 스티커'],['💧','증류수'],['🚰','수돗물'],['🔋','직류 전원 공급 장치'],['💡','LED 전구'],['📟','디지털 멀티미터'],['🔌','악어클립 전선 ×4'],['🟧','구리 전극판 ×2']];
+const TX=['','비커 두 개를 깨끗이 세척·건조한 뒤 ‘증류수’와 ‘수돗물’ 라벨을 각각 붙이세요.','눈금을 보며 증류수 200 mL, 수돗물 200 mL를 오차 없이 각 비커에 담으세요.','전선 ①: 전원 (+) 단자와 LED 양극(+) 리드선을 차례로 클릭해 연결하세요.','전선 ②: LED 음극(−) 리드선과 멀티미터 붉은색(+) 단자를 연결하세요.','전선 ③: 멀티미터 검은색 단자와 전극판 1(오른쪽) 상단을 연결하세요.','전선 ④: 전원 (−) 단자와 전극판 2(왼쪽) 상단을 연결하세요.','클립이 물에 닿지 않게 하며 전극 간격 2 cm, 침수 깊이 3 cm로 증류수 비커에 수직으로 담그세요.','전압을 9 V로 맞추고 전원을 켠 뒤 LED 점등과 전류 수치를 기록하세요. (증류수)','전원을 끄고 같은 조건(간격 2 cm, 깊이 3 cm)으로 전극판을 수돗물 비커로 옮기세요.','다시 9 V로 전원을 켜고 LED 밝기 변화와 전류 수치를 기록하세요. (수돗물)'];
+const NEED=[['psup','ledp'],['ledm','mred'],['mblk','e1'],['psum','e2']];
+let S,tmr,mtype=null,mols=[],ions=[];
+function init(){S={step:0,got:[],clean:false,bl:[null,null],pick:null,vol:[0,0],ok:[0,0],pour:-1,w:[0,0,0,0],sel:null,on:false,V:5,d:4,h:1,at:-1,placed:false,rec:{},miss:0,msg:'',bad:false,mv:'dw',cd:false,last:-1};ren()}
+const fb=(t,b)=>{S.msg=t;S.bad=!!b;if(b)S.miss++;ren()};
+const ids=()=>[S.bl.indexOf('dw'),S.bl.indexOf('tap')],act=()=>{const a=ids();return S.ok[a[0]]?a[1]:a[0]};
+function geo(){let cx=365,bot=350;if(S.at>=0){cx=BC[S.at];bot=WY+S.h*12}return{x1:cx+S.d*6,x2:cx-S.d*6,top:bot-84,bot}}
+function calc(){const t=S.at>=0?S.bl[S.at]:null,closed=S.step>=7&&S.placed&&S.w.every(x=>x);if(!t)return{closed:false,mA:0,R:0,lit:false,br:0,t};
+const sp=SP[t],A=0.02*S.h/100,R=(S.d/100)/(sp.s*A),I=S.on&&closed&&S.V>2?(S.V-2)/R:0,mA=I*1000,lit=mA>=0.5;return{t,closed,R,mA,lit,br:lit?Math.min(1,0.2+0.8*mA/20):0}}
+const fR=R=>R>=1e6?(R/1e6).toFixed(3)+' MΩ':R>=1e3?(R/1e3).toFixed(2)+' kΩ':R.toFixed(0)+' Ω';
+const fI=m=>m>=1?m.toFixed(3)+' mA':(m*1000).toFixed(1)+' μA';
+function bench(){let o=`<rect x="0" y="330" width="720" height="60" fill="#8b6b4a" opacity=".55"/><text x="360" y="24" text-anchor="middle" font-size="14" fill="var(--mut)">실험대 · 준비물을 클릭하면 올라갑니다 (${S.got.filter(x=>x).length}/9)</text>`;
+ITEMS.forEach((it,i)=>{const x=130+i%3*230,y=95+Math.floor(i/3)*105;
+o+=S.got[i]?`<g class="${S.last===i?'pop':''}"><text x="${x}" y="${y}" text-anchor="middle" font-size="46">${it[0]}</text><text x="${x}" y="${y+24}" text-anchor="middle" font-size="12" fill="var(--ink)">${it[1]}</text></g>`:`<rect class="hit" onclick="gt(${i})" x="${x-60}" y="${y-44}" width="120" height="80" rx="10" fill="none" stroke="var(--line)" stroke-dasharray="5" pointer-events="all"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="12" fill="var(--mut)" pointer-events="none">${it[1]}</text>`});
+$('sc').innerHTML=o;$('sc').style.opacity=1}
+function scene(){if(S.step===0)return bench();const g=geo(),c=calc(),P={psup:[150,60],psum:[150,115],ledp:[310,108],ledm:[350,108],mred:[520,60],mblk:[520,100],e1:[g.x1,g.top],e2:[g.x2,g.top]};
+const nd=S.step>=3&&S.step<=6?NEED[S.step-3]:[];let o='<defs><filter id="gl" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="9"/></filter></defs>';
+o+='<rect x="0" y="350" width="720" height="40" fill="#8b6b4a" opacity=".5"/>';
+o+=`<rect x="20" y="30" width="130" height="110" rx="8" fill="#37505f"/><text x="85" y="48" text-anchor="middle" fill="#fff" font-size="11">직류 전원 공급 장치</text><rect x="36" y="56" width="88" height="30" rx="4" fill="#0b1a12"/><text x="80" y="78" text-anchor="middle" fill="#6dff9c" font-size="18" font-family="monospace">${S.V.toFixed(1)} V</text><g class="hit" tabindex="0" role="button" aria-label="전원 스위치" onclick="sw()" onkeydown="if(event.key=='Enter')sw()"><rect x="40" y="98" width="62" height="26" rx="13" fill="#1c2b35"/><circle cx="${S.on?88:54}" cy="111" r="9" fill="${S.on?'#4ade80':'#888'}"/><text x="${S.on?50:76}" y="115" fill="#fff" font-size="10">${S.on?'ON':'OFF'}</text></g>`;
+o+=`<circle cx="330" cy="50" r="32" fill="#ffd84a" opacity="${c.br*.9}" filter="url(#gl)"/><path d="M312 90 V68 A18 18 0 1 1 348 68 V90 Z" fill="${c.lit?`rgb(255,${235-Math.round(40*c.br)},${120-Math.round(90*c.br)})`:'#ccd6dc'}" stroke="#7f919d" stroke-width="2"/><path d="M318 90 L310 108 M342 90 L350 108" stroke="#7f919d" stroke-width="3"/><text x="330" y="128" text-anchor="middle" fill="var(--ink)" font-size="11">LED 전구</text>`;
+o+=`<rect x="520" y="20" width="170" height="110" rx="8" fill="#e0a82e"/><rect x="534" y="30" width="144" height="50" rx="4" fill="#9fb59a"/><text x="670" y="57" text-anchor="end" font-size="22" font-family="monospace" fill="#102010">${c.closed&&S.on?fI(c.mA):'---'}</text><text x="670" y="73" text-anchor="end" font-size="11" font-family="monospace" fill="#102010">R = ${c.closed?fR(c.R):'---'}</text><text x="605" y="108" text-anchor="middle" font-size="11" fill="#3a2a00">디지털 멀티미터</text>`;
+BC.forEach((cx,i)=>{const l=S.bl[i],wh=S.vol[i]*108/250,wy=350-wh;
+o+=`<rect x="${cx-75}" y="${wy}" width="150" height="${wh}" fill="${l==='tap'?'#a9d3e3':'var(--water)'}" opacity=".8"/>`;
+if(S.step>=1&&!S.clean)o+=[0,1,2,3,4].map(k=>`<circle cx="${cx-50+k*25}" cy="${340-k%3*9}" r="2.5" fill="#777"/>`).join('');
+for(let m=50;m<=250;m+=50){const y=350-m*108/250;o+=`<path d="M${cx+75} ${y}h-10" stroke="var(--glass)"/><text x="${cx+60}" y="${y+3}" text-anchor="end" font-size="8" fill="var(--mut)">${m}</text>`}
+o+=`<path d="M${cx-75} 242V350H${cx+75}V242" fill="none" stroke="var(--glass)" stroke-width="3"/><text x="${cx}" y="372" text-anchor="middle" font-size="12" fill="var(--ink)">${Math.round(S.vol[i])} mL</text>`;
+if(l)o+=`<rect x="${cx-34}" y="296" width="68" height="24" rx="3" fill="#fff" stroke="#999"/><text x="${cx}" y="312" text-anchor="middle" font-size="13" font-weight="700" fill="#14232e">${SP[l].n}</text>`;
+if(S.step===1)o+=`<rect class="hit" tabindex="0" role="button" aria-label="비커 ${i+1}" x="${cx-78}" y="238" width="156" height="116" fill="${S.pick?'#f5b80030':'transparent'}" stroke="${S.pick?'#f5b800':'none'}" stroke-dasharray="5" onclick="bk(${i})" onkeydown="if(event.key=='Enter')bk(${i})"/>`;
+if(S.step===2&&act()===i){o+=`<text x="${cx}" y="205" text-anchor="middle" font-size="30">🧴</text><text x="${cx}" y="222" text-anchor="middle" font-size="11" fill="var(--ink)">${SP[S.bl[i]].n}</text>`;if(S.pour===i)o+=`<path d="M${cx} 226V${wy}" stroke="#4aa3d8" stroke-width="3"/>`}});
+const E=[[g.x2,'2'],[g.x1,'1']];E.forEach(([x,n])=>{o+=`<rect x="${x-3}" y="${g.top}" width="6" height="${g.bot-g.top}" fill="#c8743a"/><rect x="${x-7}" y="${g.top-4}" width="14" height="12" rx="2" fill="#444"/><text x="${x}" y="${g.top-12}" text-anchor="middle" font-size="10" fill="var(--ink)">${n}</text>`});
+const col={psup:'#d6393f',ledp:'#d6393f',mred:'#d6393f'};
+[['psup','ledp','#d6393f'],['ledm','mred','#d6393f'],['mblk','e1','#222'],['psum','e2','#222']].forEach(([a,b,k],i)=>{if(S.w[i]){const[ax,ay]=P[a],[bx,by]=P[b];o+=`<path d="M${ax} ${ay}Q${(ax+bx)/2} ${Math.max(ay,by)+50} ${bx} ${by}" fill="none" stroke="${k}" stroke-width="3.5"/>`}});
+const LB={psup:'+',psum:'−',ledp:'+',ledm:'−',mred:'+',mblk:'−'};
+for(const k in P){const[x,y]=P[k];o+=`<circle class="term" tabindex="0" role="button" aria-label="단자 ${k}" cx="${x}" cy="${y}" r="7" fill="${S.sel===k?'#f5b800':col[k]||'#222'}" stroke="#fff" stroke-width="2" onclick="tc('${k}')" onkeydown="if(event.key=='Enter')tc('${k}')"/>`;if(nd.includes(k)&&!S.w[S.step-3])o+=`<circle class="ring" cx="${x}" cy="${y}" r="13"/>`;if(LB[k])o+=`<text x="${x+(k.startsWith('ps')?10:-4)}" y="${y+(k.startsWith('ps')?4:22)}" font-size="12" fill="var(--ink)">${LB[k]}</text>`}
+if(S.step>=7&&S.at>=0&&S.h>6.5)o+=`<text x="${BC[S.at]}" y="150" text-anchor="middle" fill="#d6393f" font-size="13">⚠ 악어클립이 물에 닿아요!</text>`;
+$('sc').innerHTML=o;$('sc').style.opacity=1}
+function panel(){const s=S.step,m=`<div class="msg ${S.bad?'err':'ok'}" role="status">${S.msg}</div>`;let h='';
+const nx=(on,t)=>`<button class="go" ${on?'':'disabled'} onclick="nxt()">${t||'다음 단계 ▶'}</button>`;
+if(s===0){h=`<h2>준비물을 모두 챙기세요</h2><div class="mut">카드를 눌러 실험대에 올립니다.</div><div class="grid">${ITEMS.map((it,i)=>`<button class="${S.got[i]?'on':''}" onclick="gt(${i})">${it[0]} ${it[1]}${S.got[i]?' ✓':''}</button>`).join('')}</div>${nx(S.got.filter(x=>x).length===ITEMS.length,'실험 시작 ▶')}`}
+else if(s===11){const a=S.rec.dw,b=S.rec.tap,st=S.miss<=2?3:S.miss<=6?2:1;
+h=`<h2>실험 완료! ${'★'.repeat(st)}${'☆'.repeat(3-st)}</h2><div class="mut">실수 ${S.miss}회</div><table><tr><th>시료</th><th>저항</th><th>전류</th><th>LED</th></tr>${[a,b].map(r=>`<tr><td>${r.n}</td><td>${fR(r.R)}</td><td>${fI(r.mA)}</td><td>${r.lit?'점등':'꺼짐'}</td></tr>`).join('')}</table><p>같은 조건(9 V, 2 cm, 3 cm)에서 수돗물의 전류는 증류수의 약 <b>${(b.mA/a.mA).toFixed(0)}배</b>입니다. 증류수는 이동할 이온이 거의 없는 H₂O 분자뿐이라 전류가 거의 흐르지 않고, 수돗물에는 Ca²⁺, Mg²⁺, Na⁺, Cl⁻ 같은 이온이 녹아 있어 전류가 흐릅니다. <b>누전의 궁극적 원인은 물 분자 자체가 아니라 물속에 녹은 이온입니다.</b></p><div class="grid"><button class="${S.mv==='dw'?'on':''}" onclick="S.mv='dw';ren()">증류수 확대</button><button class="${S.mv==='tap'?'on':''}" onclick="S.mv='tap';ren()">수돗물 확대</button></div><button class="go" onclick="S.cd=false;ren()">🏆 결론 크게 보기</button><button style="width:100%;margin-top:6px" onclick="init()">다시 하기 ↺</button>`}
+else{h=`<h2>STEP ${s}. ${['','세척과 라벨','용액 따르기','전선 ① 연결','전선 ② 연결','전선 ③ 연결','전선 ④ 연결','전극판 담그기','증류수 측정','수돗물로 옮기기','수돗물 측정'][s]}</h2><p>${TX[s]}</p>`;let d=false;
+if(s===1){d=S.clean&&S.bl[0]&&S.bl[1];h+=`<button onclick="cl()" ${S.clean?'disabled':''}>🧽 세척하고 건조하기${S.clean?' ✓':''}</button><div class="grid"><button class="${S.pick==='dw'?'on':''}" onclick="pk('dw')">🏷️ 증류수 라벨</button><button class="${S.pick==='tap'?'on':''}" onclick="pk('tap')">🏷️ 수돗물 라벨</button></div><div class="mut">라벨을 고른 뒤 붙일 비커를 클릭하세요.</div>`}
+else if(s===2){const a=ids(),ac=act();d=S.ok[a[0]]&&S.ok[a[1]];h+=`<div class="big" id="vr">${Math.round(S.vol[ac])} mL</div><div class="mut">지금: ${SP[S.bl[ac]].n} → 200 mL (±1 mL 이내)</div><div class="grid"><button onpointerdown="ps(${ac},3)" onpointerup="pe()" onpointerleave="pe()">붓기 (누르고 있기)</button><button onpointerdown="ps(${ac},-3)" onpointerup="pe()" onpointerleave="pe()">덜어내기</button><button onclick="ad(1)">+1 mL</button><button onclick="ad(-1)">−1 mL</button></div><button onclick="ck()">눈금 확인</button>`}
+else if(s>=3&&s<=6){d=S.w[s-3];h+=`<div class="mut">노란 원이 깜박이는 두 단자를 차례로 클릭하세요.</div>`}
+else if(s===7){d=S.placed;h+=`<div class="row"><span>간격 d</span><input type="range" min="0.5" max="5" step="0.1" value="${S.d}" oninput="sp('d',+this.value)"><b id="dv">${S.d.toFixed(1)} cm</b></div><div class="row"><span>깊이 h</span><input type="range" min="0.5" max="7" step="0.1" value="${S.h}" oninput="sp('h',+this.value)"><b id="hv">${S.h.toFixed(1)} cm</b></div><button onclick="c7()" ${S.placed?'disabled':''}>이 위치로 고정</button>`}
+else if(s===8||s===10){const k=s===8?'dw':'tap';d=!!S.rec[k];h+=`<div class="row"><span>전압</span><input type="range" min="0" max="12" step="0.5" value="${S.V}" oninput="sp('V',+this.value)"><b id="vv">${S.V.toFixed(1)} V</b></div><div class="grid"><button onclick="sw()">⏻ 전원 ${S.on?'끄기':'켜기'}</button><button onclick="rc('${k}')">📝 관찰 기록하기</button></div><div class="mut">LED는 전류 0.5 mA 이상에서 점등합니다.</div>`}
+else if(s===9){d=S.at===ids()[1];h+=`<div class="mut">유지 조건: 간격 ${S.d.toFixed(1)} cm, 깊이 ${S.h.toFixed(1)} cm</div><button onclick="mv()" ${d?'disabled':''}>🔄 전극판을 수돗물 비커로 옮기기</button>`}
+h+=m+nx(d)}
+$('pn').innerHTML=h}
+function ren(){$('hud').textContent=S.step>0&&S.step<11?`STEP ${S.step}/10 · 실수 ${S.miss}회`:S.step===0?'준비 단계':'완료';$('pb').style.width=S.step*10+'%';scene();panel();micro();concl()}
+const nxt=()=>{S.step++;S.msg='';S.on=false;if(S.step===7)S.at=ids()[0];if(S.step===11){S.mv='dw';S.cd=false}ren()};
+const gt=i=>{S.got[i]=!S.got[i];S.last=i;ren()};
+function concl(){const e=$('cl');if(S.step!==11||S.cd){e.hidden=true;return}
+const a=S.rec.dw,b=S.rec.tap,st=S.miss<=2?3:S.miss<=6?2:1,r=Math.round(b.mA/a.mA);
+e.hidden=false;e.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-label="실험 결론"><div class="stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><h2>🎓 실험 결론</h2><div class="vs"><div><b>💧 증류수</b><div class="n">${fI(a.mA)}</div><div>${fR(a.R)} · LED ${a.lit?'점등':'꺼짐'}</div></div><div class="x">전류 차이<b>약 ${r}배</b></div><div class="hot"><b>🚰 수돗물</b><div class="n">${fI(b.mA)}</div><div>${fR(b.R)} · LED ${b.lit?'점등':'꺼짐'}</div></div></div><p class="big2">누전의 궁극적 원인은 물 분자가 아니라,<br><mark>물에 녹아 있는 이온</mark>입니다.</p><ul><li><mark>증류수</mark>는 이온이 거의 없는 H₂O 분자뿐이라 <b>전하 운반자가 없어</b> 전류가 거의 흐르지 않았습니다.</li><li><mark>수돗물</mark>에는 Ca²⁺, Mg²⁺, Na⁺, Cl⁻ 이온이 녹아 있어, 양이온은 (−)극으로 음이온은 (+)극으로 이동하며 <b>전류가 흘렀습니다.</b></li><li>같은 조건(9 V, 2 cm, 3 cm)에서 <b>달라진 것은 용액에 녹은 이온의 유무</b>였습니다.</li><li>물기가 있는 곳에서 누전이 위험한 것도, 물속 이온이 전류가 흐르는 길을 만들기 때문입니다.</li></ul><div class="grid"><button onclick="S.cd=true;ren()">이온 움직임 다시 보기</button><button class="on" onclick="init()">다시 하기 ↺</button></div><div class="mut">실수 ${S.miss}회</div></div>`}
+const cl=()=>{S.clean=true;fb('✨ 이물질 없이 깨끗하게 세척·건조했어요!')};
+const pk=k=>{if(!S.clean)return fb('먼저 비커를 세척·건조하세요.',1);S.pick=k;S.msg='붙일 비커를 클릭하세요.';S.bad=false;ren()};
+function bk(i){if(!S.pick)return fb('먼저 라벨을 고르세요.',1);S.bl=S.bl.map(x=>x===S.pick?null:x);S.bl[i]=S.pick;S.pick=null;fb('라벨을 붙였어요.')}
+function ad(n){const a=act();S.vol[a]=Math.max(0,Math.min(250,S.vol[a]+n));scene();const e=$('vr');if(e)e.textContent=Math.round(S.vol[a])+' mL'}
+function ps(a,n){clearInterval(tmr);S.pour=n>0?a:-1;tmr=setInterval(()=>ad(n),70)}
+function pe(){clearInterval(tmr);S.pour=-1;scene()}
+function ck(){const a=act(),v=Math.round(S.vol[a]);if(Math.abs(v-200)<=1){S.vol[a]=200;S.ok[a]=1;fb(`${SP[S.bl[a]].n} 200 mL 정확해요!`)}else fb(`${v} mL예요. 눈금 200 mL에 맞추세요.`,1)}
+function tc(k){if(S.step<3||S.step>6||S.w[S.step-3])return;if(!S.sel){S.sel=k;return ren()}const n=NEED[S.step-3];if(S.sel!==k&&n.includes(S.sel)&&n.includes(k)){S.w[S.step-3]=1;S.sel=null;fb('연결 성공! ⚡')}else{S.sel=null;fb('그 단자가 아니에요. 극성을 확인하세요.',1)}}
+function sp(k,v){S[k]=v;scene();const e=$({d:'dv',h:'hv',V:'vv'}[k]);if(e)e.textContent=v.toFixed(1)+(k==='V'?' V':' cm')}
+function c7(){if(S.h>6.5)return fb('악어클립이 물에 닿아요. 더 얕게 담그세요.',1);if(Math.abs(S.d-2)<.05&&Math.abs(S.h-3)<.05){S.placed=true;fb('간격 2 cm, 깊이 3 cm로 고정했어요.')}else fb(`d=${S.d.toFixed(1)} cm, h=${S.h.toFixed(1)} cm예요. 2 cm, 3 cm로 맞추세요.`,1)}
+function sw(){if(S.step!==8&&S.step!==10)return fb('지금은 전원을 켤 단계가 아니에요.',1);S.on=!S.on;S.msg=S.on?'전원 ON':'전원 OFF';S.bad=false;ren()}
+function rc(k){const c=calc();if(!S.on)return fb('먼저 전원을 켜세요.',1);if(S.V!==9)return fb('전압을 9.0 V로 맞추세요.',1);S.rec[k]={n:SP[k].n,R:c.R,mA:c.mA,lit:c.lit};fb(`기록 완료: ${fI(c.mA)}, LED ${c.lit?'점등':'꺼짐'}`)}
+function mv(){if(S.on)return fb('전원을 먼저 끄세요! 켠 채로 옮기면 위험합니다.',1);S.at=ids()[1];fb('수돗물 비커로 옮겼어요.')}
+const vt=()=>S.step===11?S.mv:S.at>=0?S.bl[S.at]:null,css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function micro(){$('mt').textContent={dw:'증류수: 이동 가능한 전하 운반자가 거의 없습니다.',tap:'수돗물: 양이온은 (−)극으로, 음이온은 (+)극으로 이동합니다.',null:'전극을 용액에 담그면 확대 창이 켜집니다.'}[vt()]}
+function pinit(t){mtype=t;mols=Array.from({length:30},()=>({x:20+Math.random()*400,y:15+Math.random()*230,a:Math.random()*6.28,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6}));ions=[];if(t)for(let i=0;i<SP[t].ions;i++){ions.push({q:1,l:['Ca²⁺','Mg²⁺','Na⁺'][i%3],x:25+Math.random()*390,y:15+Math.random()*230},{q:-1,l:['Cl⁻','HCO₃⁻'][i%2],x:25+Math.random()*390,y:15+Math.random()*230})}}
+function frame(){const t=vt(),g=$('mi').getContext('2d'),ink=css('--ink');if(t!==mtype)pinit(t);g.clearRect(0,0,440,260);
+if(!t){g.fillStyle=ink;g.font='13px sans-serif';g.textAlign='center';g.fillText('전극을 담그면 켜집니다',220,130);return requestAnimationFrame(frame)}
+const c=calc(),dr=S.on&&c.closed&&S.step!==11&&S.V>0?Math.min(2.6,.15*S.V/S.d*2):S.step===11?1.2:0;
+g.fillStyle=css('--water');g.globalAlpha=.55;g.fillRect(0,0,440,260);g.globalAlpha=1;g.fillStyle='#c8743a';g.fillRect(0,0,14,260);g.fillRect(426,0,14,260);g.fillStyle='#fff';g.textAlign='center';g.font='bold 13px sans-serif';g.fillText('−',7,130);g.fillText('+',433,130);
+for(const m of mols){m.x+=m.vx;m.y+=m.vy;m.a+=.01;if(m.x<20||m.x>420)m.vx*=-1;if(m.y<12||m.y>248)m.vy*=-1;g.fillStyle='#e0525a';g.beginPath();g.arc(m.x,m.y,5,0,6.28);g.fill();g.fillStyle='#fff';for(const s of[-1,1]){g.beginPath();g.arc(m.x+Math.cos(m.a+s*.9)*8,m.y+Math.sin(m.a+s*.9)*8,3,0,6.28);g.fill()}}
+for(const p of ions){p.x-=p.q*dr;p.x+=(Math.random()-.5);p.y=Math.max(12,Math.min(248,p.y+(Math.random()-.5)));if(p.x<16)p.x=424;if(p.x>424)p.x=16;g.fillStyle=p.q>0?'#d6393f':'#2f6fdc';g.beginPath();g.arc(p.x,p.y,8,0,6.28);g.fill();g.fillStyle='#fff';g.font='bold 12px sans-serif';g.fillText(p.q>0?'+':'−',p.x,p.y+4);g.fillStyle=ink;g.font='9px sans-serif';g.fillText(p.l,p.x,p.y-11)}
+if(!ions.length){g.fillStyle=ink;g.font='13px sans-serif';g.fillText('H₂O 분자만 존재 · 전하 운반자 없음',220,130)}
+requestAnimationFrame(frame)}
+init();frame();
+</script>
+</body>
+</html>
